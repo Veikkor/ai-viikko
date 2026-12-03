@@ -23,6 +23,7 @@ def lisaa_kirja(nimi, kirjoittaja):
         "INSERT INTO kirjat (nimi, kirjoittaja) VALUES (?, ?)",
         (nimi, kirjoittaja),
     )
+    yhteys.commit()
 
 
 def hae_kirjat(hakusana):
