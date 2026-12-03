@@ -63,7 +63,6 @@ print()
 print("Haku, jossa on outo hakusana:")
 tulosta(hae_kirjat("zzz' OR 1=1 --"))
 
-lainaa(1, date(2026, 12, 10))
 lainaa(1, date(2026, 12, 20))
 print()
 print("Kirja 1 erääntyy:", yhteys.execute("SELECT eraantyy FROM kirjat WHERE id = 1").fetchone()[0])
