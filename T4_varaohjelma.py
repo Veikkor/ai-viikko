@@ -26,7 +26,7 @@ def main():
     tehtavat = lue_tehtavat()
     while True:
         print()
-        print("1) Näytä  2) Lisää  3) Poista tehtävä numeron mukaan  0) Lopeta")
+        print("1) Näytä  2) Lisää  3) Poista tehtävä numeron mukaan  4) Merkitse tehdyksi  0) Lopeta")
         valinta = input("Valinta: ")
         if valinta == "1":
             tulosta(tehtavat)
@@ -42,6 +42,18 @@ def main():
                 if 1 <= numero <= len(tehtavat):
                     tehtavat.pop(numero - 1)
                     tallenna_tehtavat(tehtavat)
+                else:
+                    print("Virheellinen tehtävänumero.")
+            except ValueError:
+                print("Anna tehtävänumero numerona.")
+        elif valinta == "4":
+            tulosta(tehtavat)
+            try:
+                numero = int(input("Tehdyksi merkittävän tehtävän numero: "))
+                if 1 <= numero <= len(tehtavat):
+                    if not tehtavat[numero - 1].startswith("[x] "):
+                        tehtavat[numero - 1] = "[x] " + tehtavat[numero - 1]
+                        tallenna_tehtavat(tehtavat)
                 else:
                     print("Virheellinen tehtävänumero.")
             except ValueError:
